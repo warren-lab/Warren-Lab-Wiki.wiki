@@ -82,6 +82,8 @@ ssh cqls_shell
 ssh cqls_files 
 ```
 
+When using **cqls_shell** or **cqls_files ** make sure to use your CQLS password.
+
 ### Then do a test of the rsync with a test folder (transfer_imgs) to the server
 ```
 time rsync  -av --progress transfer_imgs cqls_files:/nfs7/HORT/Warren_Lab
