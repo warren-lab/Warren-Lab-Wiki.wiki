@@ -37,6 +37,7 @@ git config --global user.email "[email address]"
 ## [Git Cheatsheet](https://training.github.com/downloads/github-git-cheat-sheet.pdf)
 
 
+
 # Python Virtual Environments
 use [venv](https://docs.python.org/3/library/venv.html)
 
@@ -80,6 +81,12 @@ source <venv>/bin/activate
 deactivate
 ```
 
+## Delete Virtual Environment
+same as removing a directory
+```
+rm -r <venv>
+```
+
 ## Install Packages
 
 Make sure that environment is activated and that python corresponds to python3
@@ -104,3 +111,18 @@ pip install <packagename>
 ```
 This will not be used as we want to ensure that packages are being installed to the correct interpreter instead of globally.
 
+### Editable Package Installation
+
+If have cloned a package from github and are wanting to utilize this as a package while also editing it continuously then perform the following...
+
+first cloning the repo
+
+```
+git clone <http repo link>
+```
+
+the use the following command after moving repo to project repos location or desired location and navigating to top level of the repo.
+
+```
+ python -m pip install -e .
+```
