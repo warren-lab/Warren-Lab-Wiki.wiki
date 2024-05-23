@@ -281,6 +281,10 @@ dataset.yaml  default.yaml  fly_classify_v4  submit.sh  train.err  train.log  tr
 ```
 
 ### 6. Submit a training job as batch job
+Navigate to the scripts folder:
+```sh
+cd hpc-share/scripts/
+```
 Run the command below to submit a batch job on SLURM:
 ```sh
 sbatch submit.sh
