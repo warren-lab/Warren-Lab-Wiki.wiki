@@ -203,7 +203,11 @@ path: /nfs/hpc/share/rendonda/datasets/fly_classify_v4jpg/
 
 ### 3. Copy files over to the `hpc-share` on the HPC cluster.
 
-On the lab machine, open the terminal in VSCode. Then, run this command, adding files to the list (right before `rendonda@` separated by spaces) as needed:
+On the lab machine, open the terminal in VSCode. Navigate to the path where the scripts are stored:
+```sh
+cd /home/tim/repos/swd_tracking/scripts
+```
+Then, run this command, adding the relevant files to the list (right before `rendonda@` separated by spaces) as needed:
 ```sh
 scp -r submit.sh train.py default.yaml dataset.yaml rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/scripts/
 ```
