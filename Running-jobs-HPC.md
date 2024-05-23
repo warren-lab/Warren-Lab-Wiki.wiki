@@ -1,6 +1,6 @@
 # HPC cluster instructions
 
-*Dalila Rendon, last updated May 17 2024* 
+*Dalila Rendon, last updated May 23 2024* 
 
 This how-to describes how to run model training jobs on the cluster. The workflow is (usually) as follows, using *swd_tracking* as an example.
 
@@ -165,7 +165,26 @@ Make sure you are connected to the lab machine with VSCode.
     rsync -az --info=progress2 fly_classify_v4jpg rendonda@submit-a.hpc.engr.oregonstate.edu:/nfs/stak/users/rendonda/hpc-share/datasets
     ```
 
+### Uploading the model to the cluster
 
+#### YOLO:
+* Option 1 -- Upload from lab machine. Run the following command **on the lab machine** to change to the location where the pretrained YOLO model checkpoints are and copy them to a folder on the HPC share:
+    ```
+    cd ~/repos/swd_tracking
+    rsync -az --info=progress2 yolov*.pt rendonda@submit-a.hpc.engr.oregonstate.edu:/nfs/stak/users/rendonda/hpc-share/
+    ```
+* Option 2 -- Download YOLO model checkpoints directly from the Ultralytics Github. **On the HPC submit host (after connecting to it via SSH)**, run the following commands.
+    ```
+    cd ~/hpc-share
+    curl -LO https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8n.pt
+    curl -LO https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8s.pt
+    curl -LO https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8m.pt
+    curl -LO https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8l.pt
+    curl -LO https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8x.pt
+    ```
+
+#### Huggingface Transformers models (train_classification.py):
+The model checkpoint (if specified not as full path, but as e.g. "google/efficientnet-b0") is automatically downloaded by the script, and no manual upload of the model to the cluster is required.
 
 ## Workflow for submitting jobs after initial setup:
 
@@ -305,3 +324,40 @@ Once the training job is finished, the trained model checkpoint and other output
    rsync -az --info=progress2 rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/runs/ .
    ```
    This will copy the contents of the runs folder on the HPC share to the lab machine.
+
+
+## Additional tasks
+
+### Removing datasets or scripts
+
+The space in the cluster is meant only as temporary storage. Do not use it as a permanent home for your data!
+
+**On the HPC submit host (after connecting to it via SSH)**, run the following commands:
+1. Navigate to the location of your script/dataset
+    ```
+    cd ~/hpc-share/datasets
+    ```
+2. Check what's currently there with `ls`. This will then show the contents of the location, e.g.:
+    ```
+    fly_classify_v4jpg
+    ```
+3. To fully remove a dataset folder, run the following. WARNING: Be careful, as this recursively removes everything in the specified folder. It's easy to accidentally remove the wrong thing!
+    ```
+    rm -rf fly_classify_v4jpg
+    ```
+
+### Stopping a job in the queue or running
+
+1. First, get the JOB ID for the job you want to stop:
+    ```sh
+    squeue -u rendonda
+    ```
+    The output should look something like this:
+    ```
+        JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+    1991940     share swdTrack rendonda PD       0:00      1 (ReqNodeNotAvail, UnavailableNodes:cn-a-7,cn-f-5,cn-r-[1-6])
+    ```
+2. Delete the job. This will stop it, if it is already running, or delete it if it is in the queue.
+    ```
+    scancel 1991940
+    ```
