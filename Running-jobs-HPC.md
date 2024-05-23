@@ -165,6 +165,20 @@ Make sure you are connected to the lab machine with VSCode.
     rsync -az --info=progress2 fly_classify_v4jpg rendonda@submit-a.hpc.engr.oregonstate.edu:/nfs/stak/users/rendonda/hpc-share/datasets
     ```
 
+To check which datasets are currently in the cluster, connect to submit host:
+```sh
+ssh rendonda@submit-a.hpc.engr.oregonstate.edu
+```
+Navigate to the folder with the datasets:
+```sh
+cd ~/hpc-share/datasets
+```
+check the files available
+```
+(base) submit-a ~/hpc-share/datasets 242$ ls
+fly_classify_v7_jpg
+```
+
 ### Uploading the model to the cluster
 
 #### YOLO:
