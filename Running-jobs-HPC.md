@@ -204,7 +204,9 @@ The model checkpoint (if specified not as full path, but as e.g. "google/efficie
 
 ### 1. If working remotely, check that you are connected to the OSU VPN (Cisco AnyConnect), and connect to the lab machine using VSCode (IP: 10.129.94.215)
 
-### 2. Make relevant changes to files in `scripts` folder (`train.py`, `default.yaml`, `dataset.yaml`, `submit.sh`, etc.) in VSCode.
+### 2. Make and save relevant changes to files in `scripts` folder (`train.py`, `default.yaml`, `dataset.yaml`, `submit.sh`, etc.) in VSCode in the local machine
+
+Modify hyperparameters, paths, etc...
 
 For example, the paths to the datasets (from the dataset.yaml script) will be different when training on a local machine than in the HPC, so make sure to uncomment the correct path
 
@@ -226,6 +228,8 @@ Then, run this command, adding the relevant files to the list (right before `ren
 scp -r submit.sh train.py default.yaml dataset.yaml rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/scripts/
 ```
 You need to enter your ONID password when asked.
+
+NOTE: to replace old scripts with new ones with the same name (e.g., when changing hyperparameters in default.yaml), simply save the changes in the local machine, run the command above, and the scripts in the cluster will be overwritten. 
 
 ### 4. Connect to the *submit host*
 Run the command below to connect from the lab machine to the submit host:
@@ -266,7 +270,7 @@ http://it.engineering.oregonstate.edu/hpc/hpc-cluster-status-and-news
 ```
 
 
-### 5. Go to `scripts` folder
+### 5. Check `scripts` folder
 Run the command below to change the current directory to the `scripts` folder:
 ```sh
 cd ~/hpc-share/scripts
@@ -384,5 +388,5 @@ The space in the cluster is meant only as temporary storage. Do not use it as a 
     ```
 2. Delete the job. This will stop it, if it is already running, or delete it if it is in the queue.
     ```
-    scancel 1991940
+    scancel JOBID
     ```
