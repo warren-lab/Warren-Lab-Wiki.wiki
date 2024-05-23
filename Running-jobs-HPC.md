@@ -289,7 +289,10 @@ Run the command below to submit a batch job on SLURM:
 ```sh
 sbatch submit.sh
 ```
-This will schedule to run your `submit.sh` script on a node on the HPC cluster.
+This will schedule to run your `submit.sh` script on a node on the HPC cluster. It should say
+```
+Submitted batch job 2008133
+```
 
 ### 7. Check the status of your job(s)
 Run the command below to check the status of your job(s):
