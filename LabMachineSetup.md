@@ -126,3 +126,19 @@ the use the following command after moving repo to project repos location or des
 ```
  python -m pip install -e .
 ```
+
+
+# Anaconda 
+
+## Installation
+see:
+https://docs.anaconda.com/free/anaconda/install/linux/
+## Using Anaconda with Existing Python Installation Set as PYTHONPATH
+```
+eval "$(/home/usr/anaconda3/bin/conda shell.YOUR_SHELL_NAME hook)"
+```
+Where "YOUR_SHELL_NAME" is likely `bash` but use the following to check:
+```
+echo $SHELL
+```
+
