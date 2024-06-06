@@ -287,7 +287,7 @@ dataset.yaml  default.yaml  fly_classify_v4  submit.sh  train.err  train.log  tr
 ### 6. Submit a training job as batch job
 Navigate to the scripts folder:
 ```sh
-cd hpc-share/scripts/
+cd ~/hpc-share/scripts/
 ```
 Run the command below to submit a batch job on SLURM:
 ```sh
@@ -333,13 +333,11 @@ This should display the log output and you can navigate using the up/down keys o
 ### 10. Check the location of the trained model checkpoint and other outputs from the training job
 Once the training job is finished, you can check the trained model checkpoint(s) and other outputs from the training job (evaluation results etc.).
 
-1. Find the outputs: The outputs should be in a folder in the `runs` folder. Go to the `runs` folder: `cd ~/hpc-share/runs`
-2. Check which folders are there by running: `ls`
-3. The output might be just another folder called `detect`. In that case, go to that folder: `cd detect` and run `ls` again.
-4. The output may look something like this:
-    ```
-    train  train2  train3  val  val2
-    ```
+1. Find the outputs: The weights and other output metrics should be in the `scripts` folder with the project name designated in `default.yaml`. Go to the project folder: `cd ~/hpc-share/scripts/fly_classify_v7`
+2. Check which folders are there by running: `ls` . This will show the multiple runs. Selecte the appropriate one `cd defaults_noaug_jpg7` . Type `ls` to list the files. It will look something like
+```
+args.yaml  results.csv  weights
+```
 
 ### 11. Copy results from the HPC share to the lab machine
 Once the training job is finished, the trained model checkpoint and other outputs from the training job (evaluation results etc.) can be copied back to the lab machine.
