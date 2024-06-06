@@ -342,13 +342,13 @@ args.yaml  results.csv  weights
 ### 11. Copy results from the HPC share to the lab machine
 Once the training job is finished, the trained model checkpoint and other outputs from the training job (evaluation results etc.) can be copied back to the lab machine.
 
-1. First, find what folders they are in inside the `runs` folder (see above)
+1. First, find what folders they are in inside the proyect folder (see above for example `fly_classify_v7`)
 2. Open the terminal on the lab machine (if you're currently connected to the *submit host* on the HPC cluster, you may need to start a new terminal in VSCode by clicking the little "+" button next to the three-dots button, the hachet button, and the "close" button on the bottom left).
-3. Go to the folder on the lab machine where you want to copy the training results to. Go to the `runs` folder on the lab machine: `cd ~/repos/swd_tracking/runs`.
+3. Go to the folder on the lab machine where you want to copy the training results to. Go to the `scripts` folder on the lab machine: `cd ~/repos/swd_tracking/scripts`.
 4. You may want to create a new folder here, so that local files don't get overwritten if the runs are named the same. Run: `mkdir from_HPC` followed by `cd from_HPC` to go to the new folder.
 4. To copy the runs from the HPC share, run the following command:
    ```
-   rsync -az --info=progress2 rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/runs/ .
+   rsync -az --info=progress2 rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/scripts/fly_classify_v7/ .
    ```
    This will copy the contents of the runs folder on the HPC share to the lab machine.
 
