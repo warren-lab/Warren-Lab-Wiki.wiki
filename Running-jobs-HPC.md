@@ -1,6 +1,6 @@
 # HPC cluster instructions
 
-*Dalila Rendon, last updated Jun 7 2023* 
+*Dalila Rendon, last updated Jun 7 2024* 
 
 This how-to describes how to run model training jobs on the cluster. The workflow is (usually) as follows, using *swd_tracking* as an example.
 
