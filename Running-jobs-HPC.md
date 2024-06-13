@@ -354,9 +354,13 @@ cd ~/repos/swd_tracking/scripts/model_train_metrics/fly_classify_v8
 4. You may want to create a new folder here, so that local files don't get overwritten if the runs are named the same. Run: `mkdir from_HPC` followed by `cd from_HPC` to go to the new folder.
 4. To copy the runs from the HPC share, run the following command:
    ```
-   rsync -az --info=progress2 rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/scripts/fly_classify_v8 .
+   rsync -az --info=progress2 rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/scripts/fly_classify_v8/ .
    ```
    This will create a `fly_classify_v8` folder, and paste and copy the contents of the runs folder on the HPC share to the lab machine.
+If the folder with the experiment already exists locally (e.g., `fly_classify_v8`) and want to sync the contents, then omit the / at the end
+   ```
+   rsync -az --info=progress2 rendonda@submit-a.hpc.engr.oregonstate.edu:~/hpc-share/scripts/fly_classify_v8/ .
+   ```
 
 
 ## Additional tasks
