@@ -333,7 +333,10 @@ This should display the log output and you can navigate using the up/down keys o
 ### 10. Check the location of the trained model checkpoint and other outputs from the training job
 Once the training job is finished, you can check the trained model checkpoint(s) and other outputs from the training job (evaluation results etc.).
 
-1. Find the outputs: The weights and other output metrics should be in the `scripts` folder with the project name designated in `default.yaml`. Go to the project folder: `cd ~/hpc-share/scripts/fly_classify_v7`
+1. Find the outputs: The weights and other output metrics should be in the `scripts` folder with the project name designated in `default.yaml`. Go to the project folder: 
+```
+cd ~/hpc-share/scripts/fly_classify_v8
+```
 2. Check which folders are there by running: `ls` . This will show the multiple runs. Selecte the appropriate one `cd defaults_noaug_jpg7` . Type `ls` to list the files. It will look something like
 ```
 args.yaml  results.csv  weights
