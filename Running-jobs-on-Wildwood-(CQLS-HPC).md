@@ -3,8 +3,8 @@
 
 ### Suggested training workflow:
 - Load dataset onto Warren Lab server
-- Set up working environment in CQLS home
-- Check out CQLS machine with max GPUs and RAM available
+- Set up working environment 
+- Check out CQLS machine
 - Copy your dataset to the scratch directory on the machine you checked out
 - Run test train on small subset to confirm config setup
 - 🚂🚂🚂🚂🚂🚂
@@ -37,4 +37,5 @@ On remote machine, install env:
 ```
 conda env create -f environment.yml
 ```
+### 3. Check out CQLS Machine
 
