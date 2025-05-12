@@ -1,5 +1,7 @@
+## This is a Quick-Start guide
+
 ### Assumptions:
-- You have access to the CQLS cluster and permissions to R/W to the Warren Lab server
+- You have access to the CQLS cluster and R/W permissions on the Warren Lab server
 
 ### Suggested training workflow:
 - Load dataset onto Warren Lab server
@@ -33,9 +35,49 @@ On local machine, activate conda env and run:
 ```
 conda env export --from-history > environment.yml
 ```
-On remote machine, install env:
+Transfer the .yml to the remote machine (`scp `or `rsync`) and install env:
 ```
 conda env create -f environment.yml
 ```
 ### 3. Check out CQLS Machine
-
+- First identify which machines with gpus are available to you:
+```
+sinfo | grep gpu
+```
+- You can get info about the jobs that are currently running on a partition with:
+```
+squeue -p [partition_name]
+```
+- You can see what GPU resources are available on a particular partition with:
+```
+srun -p cqls_gpu-1080 nvidia-smi
+```
+- To get info about all available resources on a particular partition, use:
+```
+sinfo -p [partition_name] -o "%N %c %m %G %e %T %A"
+```
+- Check out the machine you want with sufficient resources for your intended job
+    - choose num GPUs with `--gres=gpu:#`
+    - allocate CPU RAM with `--mem=###G` (should be at least 2-4x GPU VRAM)
+    - allocate CPU cores with `--cpus-per-task=##` (4-6 cores per GPU)
+    - `--pty bash` starts a pseudoterminal on the machine you're checking out
+    - example:
+```
+srun -p [partition_name] --gres=gpu:4 --mem=200G --cpus-per-task=24 --pty bash
+```
+- Transfer dataset to /scratch on new machine
+```
+rsync -avz [/path/to/my_dataset.tar] [/scratch/my_scratch_dir]
+```
+### 4. Run job
+- Configure your job with your parameters, dataset, and training script, e.g. `default.yaml`, `dataset.yaml`, `train.py`
+- Start persistent shell with tmux
+```
+tmux
+```
+- Run training script
+```
+conda activate [yolo_env] # CONFIRM DON'T HAVE TO SET UP MINICONDA ON PARTITION
+python train.py
+```
+- Make sure job gets started, 
