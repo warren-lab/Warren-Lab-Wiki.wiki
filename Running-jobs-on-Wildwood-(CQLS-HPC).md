@@ -71,6 +71,101 @@ rsync -avz [/path/to/my_dataset.tar] [/scratch/my_scratch_dir]
 ```
 ### 4. Run job
 - Configure your job with your parameters, dataset, and training script, e.g. `default.yaml`, `dataset.yaml`, `train.py`
+    - Be sure to point to your dataset (in `/scratch`) in your `dataset.yaml`
+    - You may have to adjust the Ultralytics data paths in `~/.config/Ultralytics/settings`
+- Set up a `submit.sh` script that will launch your training script as a distributed run. Example:
+```
+BATCH_SIZE=128
+export BATCH_SIZE
+
+LOG_DIR="logs"
+
+mkdir -p "${LOG_DIR}"
+
+RUN_NUMBER=$(ls "${LOG_DIR}" | grep -Eo 'run[0-9]+' | grep -Eo '[0-9]+' | sort -n | tail -1)
+
+if [ -z "${RUN_NUMBER}" ]; then
+	    RUN_NUMBER=1
+    else
+	        RUN_NUMBER=$((RUN_NUMBER + 1))
+fi
+
+RUN_DIR="${LOG_DIR}/run${RUN_NUMBER}"
+mkdir -p "${RUN_DIR}"
+export RUN_DIR
+
+NUM_GPUS=4
+export NUM_GPUS
+
+export RUN_DIR
+cp -v default.yaml dataset.yaml submit.sh train.py "${RUN_DIR}/"
+
+echo 'execute python distr run'
+python -m torch.distributed.run --nproc_per_node=${NUM_GPUS} --master_port=50000 train.py --cfg default.yaml 2>> "${RUN_DIR}/error.log"
+```
+- Here's an example training script:
+```
+from ultralytics import YOLO
+import ultralytics
+from datetime import datetime
+import wandb
+import os
+import yaml
+import torch.distributed as dist
+import torch
+
+os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
+# torch.cuda.empty_cache()
+
+print(f"Detected GPUs: {torch.cuda.device_count()}")
+
+is_ddp = dist.is_initialized()
+rank = dist.get_rank() if is_ddp else 0 
+os.environ["WANDB_MODE"] = "online" if rank == 0 else "offline"
+
+batch_size = int(os.environ.get('BATCH_SIZE', '100'))
+model_name = "yolo11s.pt"
+
+run_dir = os.environ.get('RUN_DIR', 'logs/run1')
+os.makedirs(run_dir, exist_ok=True)
+num_gpus = int(os.environ.get('NUM_GPUS', '1'))
+gpu_idxs = ','.join(map(str, range(0, num_gpus)))
+
+now = datetime.now()
+formatted_now = now.strftime('%Y-%m-%d_%H-%M-%S')
+name = f"training_run_{formatted_now}"
+
+cfg = ultralytics.cfg.get_cfg(cfg='default.yaml')
+cfg.name = name
+cfg.model = model_name
+#cfg.project = hpc
+if num_gpus == 1:
+    cfg.batch = -1
+else:
+    cfg.batch = batch_size
+cfg.device = gpu_idxs
+
+wandb_cfg = ultralytics.cfg.cfg2dict(cfg)
+exp_name = wandb_cfg["name"]
+if rank == 0:
+    run = wandb.init(project='bee_cam', config=wandb_cfg)
+    artifact = wandb.Artifact(name="2025_tiling", type="dataset")
+    artifact.add_dir(run_dir)
+    wandb.log_artifact(artifact)
+else:
+    run = None
+
+with open('temp_config.yaml', 'w') as f:
+    yaml.dump(vars(cfg), f, allow_unicode=True)
+
+model = YOLO(model_name)
+#run.watch(model, log="all", log_freq=5, log_graph=(True))
+results = model.train(cfg='temp_config.yaml')
+metrics = model.val()
+
+if rank == 0 and run is not None:
+    wandb.log(metrics.results_dict)
+```
 - Start persistent shell with tmux
 ```
 tmux
@@ -78,6 +173,7 @@ tmux
 - Run training script
 ```
 conda activate [yolo_env] # CONFIRM DON'T HAVE TO SET UP MINICONDA ON PARTITION
-python train.py
+./submit.sh
 ```
-- Make sure job gets started, 
+- Make sure job gets started, occasionally monitor GPU effort with `nvidia-smi`
+- Wait for results, cry a little because the model is still garbage, try again
